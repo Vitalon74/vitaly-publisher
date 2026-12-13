@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitaly Publisher — Desktop Video Publishing Tool for TikTok</title>
+  <style>
+    :root {
+      --bg: #16130f;
+      --surface: #211c16;
+      --border: #383026;
+      --text: #f3ede4;
+      --muted: #b7aa97;
+      --accent: #d9a45b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(217, 164, 91, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: var(--accent);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 0;
+    }
+    li { margin-bottom: 8px; }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: space-between;
+    }
+    .links {
+      display: flex;
+      gap: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">Desktop Creator Tool</div>
+      <h1>Vitaly Publisher</h1>
+      <p class="subtitle">
+        A macOS desktop publishing workspace for psychologist and educator Vitaly Kolesnikov (@vitaminkov) to review, configure, and publish original educational videos to TikTok.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>What Vitaly Publisher Does</h2>
+      <p>
+        Vitaly Publisher connects a creator's TikTok account via TikTok Login Kit (OAuth 2.0 with PKCE) and uses the official TikTok Content Posting API to preview local videos, configure audience privacy and interaction settings, and publish videos directly or as drafts to TikTok.
+      </p>
+      <ul>
+        <li><strong>Secure OAuth 2.0 Login:</strong> Authenticates directly with TikTok without storing account passwords.</li>
+        <li><strong>Full Creator Control:</strong> Displays the connected TikTok account, live video preview, editable caption, manual privacy selection, interaction toggles, and commercial content disclosure before every upload.</li>
+        <li><strong>Local-First Architecture:</strong> Runs locally on the creator's macOS workstation; video files and OAuth tokens never pass through third-party servers.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Contact &amp; Support</h2>
+      <p>
+        Developer / Operator: Vitaly Kolesnikov<br />
+        Official Creator Profile: <a href="https://www.tiktok.com/@vitaminkov" target="_blank" rel="noopener">tiktok.com/@vitaminkov</a><br />
+        Contact &amp; Links: <a href="https://taplink.cc/vitaminkov" target="_blank" rel="noopener">taplink.cc/vitaminkov</a><br />
+        Support Email: <a href="mailto:7128765@gmail.com">7128765@gmail.com</a>
+      </p>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Vitaly Publisher. All rights reserved.</span>
+      <div class="links">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
