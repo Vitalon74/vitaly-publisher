@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation &amp; FAQ - Vitaly Publisher</title>
+  <meta name="description" content="Technical documentation, OAuth 2.0 PKCE setup, TikTok Content Posting API workflow, and FAQ for Vitaly Publisher." />
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" sizes="256x256" href="./app-icon-256.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./app-icon-256.png" alt="Vitaly Publisher icon" class="brand-icon" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-name">Vitaly Publisher</span>
+          <span class="brand-tag">Creator Publishing Studio</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./workspace.html" class="nav-link">Studio Tool</a>
+          <a href="./docs.html" class="nav-link active">Documentation</a>
+          <a href="./contact.html" class="nav-link">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container prose">
+      <div class="badge">Technical Documentation</div>
+      <h1>Documentation &amp; API Reference</h1>
+      <p class="lead">How Vitaly Publisher connects to TikTok APIs, protects creator credentials locally, and handles every publishing step transparently.</p>
+
+      <h2>1. Authentication Flow (TikTok Login Kit)</h2>
+      <p>
+        Vitaly Publisher uses OAuth 2.0 with PKCE (Proof Key for Code Exchange) and a local loopback redirect URI (<code>http://localhost:57998/callback</code>). When the creator clicks "Connect TikTok Account" in the local desktop UI, the system opens the official TikTok authorization page in the creator's browser. After consent, the authorization code is exchanged directly with <code>https://open.tiktokapis.com/v2/oauth/token/</code>.
+      </p>
+
+      <h2>2. Publishing Sequence</h2>
+      <pre>1. POST /v2/post/publish/creator_info/query/
+   -&gt; Loads nickname, avatar, privacy_level_options, max_video_post_duration_sec
+
+2. Creator reviews local video preview, caption, privacy, interactions &amp; disclosure
+
+3. POST /v2/post/publish/video/init/   (Direct Post)
+   or
+   POST /v2/post/publish/inbox/video/init/   (Inbox Draft)
+
+4. PUT &lt;upload_url&gt;  (Chunked binary upload of local MP4)
+
+5. POST /v2/post/publish/status/fetch/
+   -&gt; Polls until PUBLISH_COMPLETE or SEND_TO_USER_INBOX</pre>
+
+      <h2>3. Local Storage &amp; Credential Security</h2>
+      <ul>
+        <li>Tokens are stored exclusively on the creator's macOS machine inside a private directory with Unix mode <code>700</code> (owner-only) and credential files with mode <code>600</code>.</li>
+        <li>No external server, analytics broker, or third-party proxy ever accesses OAuth tokens or video files.</li>
+        <li>A local <code>registry.json</code> logs publish IDs and timestamps to prevent accidental duplicate uploads.</li>
+      </ul>
+
+      <h2>4. Revoking Access</h2>
+      <p>
+        You can disconnect Vitaly Publisher at any time from your TikTok mobile app under <strong>Settings and privacy &rarr; Security and login &rarr; Manage app permissions</strong>, or by removing the local token file on your Mac.
+      </p>
+
+      <h2>5. Frequently Asked Questions</h2>
+      <div class="card" style="margin-bottom:14px;">
+        <h3>Does Vitaly Publisher post automatically without creator review?</h3>
+        <p class="muted" style="margin-bottom:0;">No. Every Direct Post requires explicit review of the connected account, video file, caption, privacy level, interaction permissions, and commercial disclosure settings.</p>
+      </div>
+      <div class="card" style="margin-bottom:14px;">
+        <h3>Why is there a browser-based Studio Tool on this website?</h3>
+        <p class="muted" style="margin-bottom:0;">The <a href="./workspace.html">Interactive Studio Tool</a> lets you preview videos locally in the browser, verify captions and TikTok UX compliance rules, and export structured JSON payloads without uploading any media to a cloud server.</p>
+      </div>
+      <div class="card">
+        <h3>Who operates Vitaly Publisher?</h3>
+        <p class="muted" style="margin-bottom:0;">Vitaly Publisher is developed and operated by psychologist and educator Vitaly Kolesnikov (<a href="https://www.tiktok.com/@vitaminkov" target="_blank" rel="noopener">@vitaminkov</a>) for publishing original educational psychology content.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="./app-icon-256.png" alt="Vitaly Publisher icon" class="brand-icon" width="32" height="32" />
+          <span class="brand-name">Vitaly Publisher</span>
+        </div>
+        <p class="muted">
+          Local-first creator publishing studio and pre-publish compliance workspace built for original educational video publishing via official TikTok APIs.
+        </p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./features.html">Features &amp; UX Compliance</a></li>
+          <li><a href="./workspace.html">Interactive Studio Tool</a></li>
+          <li><a href="./docs.html">API Documentation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+          <li><a href="./terms.html">Terms of Service</a></li>
+          <li><a href="./contact.html">Contact &amp; Support</a></li>
+          <li><a href="https://www.tiktok.com/@vitaminkov" target="_blank" rel="noopener">Creator Profile (@vitaminkov)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Vitaly Publisher (Operated by Vitaly Kolesnikov). All rights reserved.</span>
+      <div class="footer-legal-links">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

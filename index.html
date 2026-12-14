@@ -3,133 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vitaly Publisher — Desktop Video Publishing Tool for TikTok</title>
-  <style>
-    :root {
-      --bg: #16130f;
-      --surface: #211c16;
-      --border: #383026;
-      --text: #f3ede4;
-      --muted: #b7aa97;
-      --accent: #d9a45b;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 48px 24px 64px;
-    }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 24px;
-      margin-bottom: 32px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid rgba(217, 164, 91, 0.35);
-      border-radius: 999px;
-      padding: 4px 12px;
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 32px;
-      line-height: 1.2;
-    }
-    .subtitle {
-      color: var(--muted);
-      margin: 0;
-      font-size: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-    h2 {
-      margin-top: 0;
-      font-size: 20px;
-      color: var(--accent);
-    }
-    ul {
-      padding-left: 20px;
-      margin: 10px 0 0;
-    }
-    li { margin-bottom: 8px; }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    a:hover { text-decoration: underline; }
-    footer {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      justify-content: space-between;
-    }
-    .links {
-      display: flex;
-      gap: 18px;
-    }
-  </style>
+  <title>Vitaly Publisher - Creator Video Publishing Studio for TikTok</title>
+  <meta name="description" content="Vitaly Publisher is a local-first macOS publishing studio and web compliance checker for reviewing, configuring, and publishing original educational videos to TikTok via official APIs." />
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" sizes="256x256" href="./app-icon-256.png" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="badge">Desktop Creator Tool</div>
-      <h1>Vitaly Publisher</h1>
-      <p class="subtitle">
-        A macOS desktop publishing workspace for psychologist and educator Vitaly Kolesnikov (@vitaminkov) to review, configure, and publish original educational videos to TikTok.
-      </p>
-    </header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./app-icon-256.png" alt="Vitaly Publisher icon" class="brand-icon" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-name">Vitaly Publisher</span>
+          <span class="brand-tag">Creator Publishing Studio</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="./index.html" class="nav-link active">Home</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./workspace.html" class="nav-link">Studio Tool</a>
+          <a href="./docs.html" class="nav-link">Documentation</a>
+          <a href="./contact.html" class="nav-link">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <div class="badge">Official TikTok API Integration &middot; macOS &amp; Web</div>
+          <h1>Creator Video Publishing &amp; Compliance Studio</h1>
+          <p class="lead">
+            Vitaly Publisher is a local-first publishing workstation and interactive pre-publish validator built for psychologist and educator Vitaly Kolesnikov (<strong>@vitaminkov</strong>). Review video files, verify captions and disclosure rules, and publish directly to TikTok via TikTok Login Kit and Content Posting API.
+          </p>
+          <div class="btn-row">
+            <a href="./workspace.html" class="btn btn-primary">Open Interactive Studio Tool</a>
+            <a href="./features.html" class="btn btn-secondary">Explore Features</a>
+            <a href="./docs.html" class="btn btn-secondary">Read Documentation</a>
+          </div>
+        </div>
+        <div class="showcase-card">
+          <div class="showcase-head">
+            <img src="./app-icon-256.png" alt="Vitaly Publisher" width="44" height="44" class="brand-icon" />
+            <div>
+              <div class="brand-name">Vitaly Publisher v2.1</div>
+              <div class="brand-tag">Direct Post &amp; Inbox API Ready</div>
+            </div>
+            <span class="status-pill">Local-First</span>
+          </div>
+          <ul class="kv-list">
+            <li><span>Authentication</span><strong>TikTok Login Kit (OAuth 2.0 + PKCE)</strong></li>
+            <li><span>Posting Modes</span><strong>Direct Post &amp; Inbox Draft Upload</strong></li>
+            <li><span>UX Compliance</span><strong>Manual Privacy, Interactions &amp; Disclosure</strong></li>
+            <li><span>Media Handling</span><strong>Chunked File Upload (No Re-encoding)</strong></li>
+            <li><span>Operator Account</span><strong>@vitaminkov (Educational Psychology)</strong></li>
+          </ul>
+        </div>
+      </section>
 
-    <section class="card">
-      <h2>What Vitaly Publisher Does</h2>
-      <p>
-        Vitaly Publisher connects a creator's TikTok account via TikTok Login Kit (OAuth 2.0 with PKCE) and uses the official TikTok Content Posting API to preview local videos, configure audience privacy and interaction settings, and publish videos directly or as drafts to TikTok.
-      </p>
-      <ul>
-        <li><strong>Secure OAuth 2.0 Login:</strong> Authenticates directly with TikTok without storing account passwords.</li>
-        <li><strong>Full Creator Control:</strong> Displays the connected TikTok account, live video preview, editable caption, manual privacy selection, interaction toggles, and commercial content disclosure before every upload.</li>
-        <li><strong>Local-First Architecture:</strong> Runs locally on the creator's macOS workstation; video files and OAuth tokens never pass through third-party servers.</li>
-      </ul>
-    </section>
+      <section class="section">
+        <div class="section-head">
+          <h2>Core Architecture &amp; Capabilities</h2>
+          <p>Designed around strict creator consent, zero third-party media relays, and full adherence to TikTok Content Posting UX Guidelines.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <h3>OAuth 2.0 + PKCE</h3>
+            <p class="muted">Authenticates directly with TikTok on localhost callback without ever seeing or storing account passwords.</p>
+          </div>
+          <div class="card">
+            <h3>Creator Info Sync</h3>
+            <p class="muted">Queries <code>creator_info/query</code> before every post to enforce exact privacy options, max duration, and interaction limits.</p>
+          </div>
+          <div class="card">
+            <h3>Zero Default Toggles</h3>
+            <p class="muted">Privacy level, Comment, Duet, Stitch, and Commercial Content disclosures are always selected explicitly by the creator.</p>
+          </div>
+          <div class="card">
+            <h3>Local-First Privacy</h3>
+            <p class="muted">Original MP4 files and OAuth tokens stay strictly on the creator's workstation (permissions <code>700/600</code>) and go straight to TikTok.</p>
+          </div>
+        </div>
+      </section>
 
-    <section class="card">
-      <h2>Contact &amp; Support</h2>
-      <p>
-        Developer / Operator: Vitaly Kolesnikov<br />
-        Official Creator Profile: <a href="https://www.tiktok.com/@vitaminkov" target="_blank" rel="noopener">tiktok.com/@vitaminkov</a><br />
-        Contact &amp; Links: <a href="https://taplink.cc/vitaminkov" target="_blank" rel="noopener">taplink.cc/vitaminkov</a><br />
-        Support Email: <a href="mailto:7128765@gmail.com">7128765@gmail.com</a>
-      </p>
-    </section>
+      <section class="section">
+        <div class="section-head">
+          <h2>End-to-End Publishing Workflow</h2>
+          <p>Every publication passes five transparent verification stages before reaching TikTok servers.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Connect Creator Account</h3>
+            <p class="muted">Sign in via TikTok Login Kit. The studio displays your verified avatar, display name, and live posting constraints.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Inspect Video &amp; Caption</h3>
+            <p class="muted">Preview the local video file directly in the studio, verify duration against account limits, and polish the caption and hashtags.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Configure Controls</h3>
+            <p class="muted">Manually choose audience privacy, interaction permissions, and commercial content disclosure flags with live compliance hints.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">4</div>
+            <h3>Confirm Policy &amp; Upload</h3>
+            <p class="muted">Acknowledge TikTok Music Usage / Branded Content policy and initiate direct chunked upload to <code>open.tiktokapis.com</code>.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">5</div>
+            <h3>Track Publish Status</h3>
+            <p class="muted">Poll <code>post/publish/status/fetch</code> until <code>PUBLISH_COMPLETE</code> or <code>SEND_TO_USER_INBOX</code> and log the publish ID locally.</p>
+          </div>
+          <div class="card card-highlight">
+            <div class="step-num">&rarr;</div>
+            <h3>Try the Pre-Publish Validator</h3>
+            <p class="muted">Test caption checks, disclosure rules, and TikTok UX validation right in your browser with no account login required.</p>
+            <a href="./workspace.html" class="btn btn-primary" style="margin-top: 8px;">Launch Studio Tool</a>
+          </div>
+        </div>
+      </section>
 
-    <footer>
-      <span>&copy; 2026 Vitaly Publisher. All rights reserved.</span>
-      <div class="links">
+      <section class="section">
+        <div class="section-head">
+          <h2>TikTok API Scopes Used</h2>
+          <p>Vitaly Publisher requests only the minimum permissions required for authenticated video publishing.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope</th>
+                <th>Purpose in Vitaly Publisher</th>
+                <th>Data Stored Locally</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>user.info.basic</code></td>
+                <td>Displays connected creator nickname, username, and avatar so the creator verifies the active account before publishing.</td>
+                <td>Session display metadata only (no follower lists or DMs).</td>
+              </tr>
+              <tr>
+                <td><code>video.upload</code></td>
+                <td>Uploads user-selected MP4 videos to the creator's TikTok Inbox/Drafts queue.</td>
+                <td>Publish ID and timestamp in local duplicate-prevention registry.</td>
+              </tr>
+              <tr>
+                <td><code>video.publish</code></td>
+                <td>Publishes original videos directly to TikTok after explicit confirmation of privacy, interactions, and disclosures.</td>
+                <td>Publish ID, status, and timestamp in local registry.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="./app-icon-256.png" alt="Vitaly Publisher icon" class="brand-icon" width="32" height="32" />
+          <span class="brand-name">Vitaly Publisher</span>
+        </div>
+        <p class="muted">
+          Local-first creator publishing studio and pre-publish compliance workspace built for original educational video publishing via official TikTok APIs.
+        </p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./features.html">Features &amp; UX Compliance</a></li>
+          <li><a href="./workspace.html">Interactive Studio Tool</a></li>
+          <li><a href="./docs.html">API Documentation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+          <li><a href="./terms.html">Terms of Service</a></li>
+          <li><a href="./contact.html">Contact &amp; Support</a></li>
+          <li><a href="https://www.tiktok.com/@vitaminkov" target="_blank" rel="noopener">Creator Profile (@vitaminkov)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Vitaly Publisher (Operated by Vitaly Kolesnikov). All rights reserved.</span>
+      <div class="footer-legal-links">
         <a href="./terms.html">Terms of Service</a>
         <a href="./privacy.html">Privacy Policy</a>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 </body>
 </html>

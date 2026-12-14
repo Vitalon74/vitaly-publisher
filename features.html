@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features &amp; Compliance - Vitaly Publisher</title>
+  <meta name="description" content="Explore Vitaly Publisher features: TikTok Direct Post UX compliance, Creator Info API checks, chunked uploads, and local-first privacy." />
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" sizes="256x256" href="./app-icon-256.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./app-icon-256.png" alt="Vitaly Publisher icon" class="brand-icon" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-name">Vitaly Publisher</span>
+          <span class="brand-tag">Creator Publishing Studio</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./features.html" class="nav-link active">Features</a>
+          <a href="./workspace.html" class="nav-link">Studio Tool</a>
+          <a href="./docs.html" class="nav-link">Documentation</a>
+          <a href="./contact.html" class="nav-link">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 32px;">
+        <div class="badge">Product Capabilities</div>
+        <h1>Features Built for Responsible Video Publishing</h1>
+        <p class="lead">Every control in Vitaly Publisher mirrors official TikTok Content Posting API requirements so creators maintain full visibility before any video goes live.</p>
+      </div>
+
+      <section class="section grid-2">
+        <div class="card">
+          <h3>Live Creator Info Verification</h3>
+          <p class="muted">Before rendering upload controls, the studio calls <code>POST /v2/post/publish/creator_info/query/</code> to verify that the creator can currently post, fetch allowed privacy options (e.g. Public, Friends, Only Me), check disabled interactions, and enforce maximum video duration.</p>
+        </div>
+        <div class="card">
+          <h3>Explicit Privacy &amp; Interaction Settings</h3>
+          <p class="muted">The privacy selector starts unselected so a creator never accidentally publishes to the wrong audience. Comment, Duet, and Stitch checkboxes start unchecked by default and automatically respect account-level restrictions returned by TikTok.</p>
+        </div>
+        <div class="card">
+          <h3>Commercial Content Disclosure Engine</h3>
+          <p class="muted">Includes an optional Commercial Content toggle with clear sub-options for <strong>Your Brand</strong> (Promotional content) and <strong>Branded Content</strong> (Paid partnership). When Branded Content is selected, the studio prevents private-only posting and updates the policy confirmation notice dynamically.</p>
+        </div>
+        <div class="card">
+          <h3>Duplicate Guard &amp; Metadata Hygiene</h3>
+          <p class="muted">Tracks every completed publish ID in a local JSON registry so the same clip is never double-uploaded. Automatically checks caption length (up to 2,200 UTF-16 characters), hashtag formatting, and file integrity before upload begins.</p>
+        </div>
+        <div class="card">
+          <h3>Direct Chunked Transfer (Zero Compression Loss)</h3>
+          <p class="muted">Videos are streamed directly from the creator's workstation to TikTok's chunk upload URL without intermediary transcoding, preserving original 1080x1920 H.264/AAC mastering quality.</p>
+        </div>
+        <div class="card">
+          <h3>Local-First Security Architecture</h3>
+          <p class="muted">All OAuth 2.0 tokens live strictly inside a restricted local folder (<code>chmod 700</code> / <code>chmod 600</code>). No third-party cloud database ever receives creator videos, captions, or tokens.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Publishing Modes Comparison</h2>
+          <p>Vitaly Publisher supports both official Content Posting API flows depending on the creator's workflow.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Direct Post (<code>video.publish</code>)</th>
+                <th>Inbox Draft (<code>video.upload</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Target Endpoint</td>
+                <td><code>/v2/post/publish/video/init/</code></td>
+                <td><code>/v2/post/publish/inbox/video/init/</code></td>
+              </tr>
+              <tr>
+                <td>Caption &amp; Hashtags Sent via API</td>
+                <td>Yes, editable in studio before posting</td>
+                <td>Added in TikTok mobile app before final tap</td>
+              </tr>
+              <tr>
+                <td>Privacy &amp; Interaction Controls</td>
+                <td>Configured directly in Vitaly Publisher UI</td>
+                <td>Configured inside TikTok mobile draft screen</td>
+              </tr>
+              <tr>
+                <td>Commercial Content Disclosure</td>
+                <td>Full UX disclosure + policy confirmation in studio</td>
+                <td>Configured inside TikTok mobile app</td>
+              </tr>
+              <tr>
+                <td>Status Tracking</td>
+                <td>Polls until <code>PUBLISH_COMPLETE</code></td>
+                <td>Polls until <code>SEND_TO_USER_INBOX</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="card card-highlight" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+        <div>
+          <h3 style="margin-bottom:4px;">Want to test the publishing validation rules right now?</h3>
+          <p class="muted" style="margin:0;">Open the interactive Studio Tool to validate a video file, caption, privacy selector, and disclosure logic in your browser.</p>
+        </div>
+        <a href="./workspace.html" class="btn btn-primary">Open Interactive Studio Tool</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="./app-icon-256.png" alt="Vitaly Publisher icon" class="brand-icon" width="32" height="32" />
+          <span class="brand-name">Vitaly Publisher</span>
+        </div>
+        <p class="muted">
+          Local-first creator publishing studio and pre-publish compliance workspace built for original educational video publishing via official TikTok APIs.
+        </p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./features.html">Features &amp; UX Compliance</a></li>
+          <li><a href="./workspace.html">Interactive Studio Tool</a></li>
+          <li><a href="./docs.html">API Documentation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+          <li><a href="./terms.html">Terms of Service</a></li>
+          <li><a href="./contact.html">Contact &amp; Support</a></li>
+          <li><a href="https://www.tiktok.com/@vitaminkov" target="_blank" rel="noopener">Creator Profile (@vitaminkov)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Vitaly Publisher (Operated by Vitaly Kolesnikov). All rights reserved.</span>
+      <div class="footer-legal-links">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Studio Tool - Vitaly Publisher</title>
+  <meta name="description" content="Interactive browser-based pre-publish compliance checker and video metadata workspace for Vitaly Publisher." />
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" sizes="256x256" href="./app-icon-256.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./app-icon-256.png" alt="Vitaly Publisher icon" class="brand-icon" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-name">Vitaly Publisher</span>
+          <span class="brand-tag">Creator Publishing Studio</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./workspace.html" class="nav-link active">Studio Tool</a>
+          <a href="./docs.html" class="nav-link">Documentation</a>
+          <a href="./contact.html" class="nav-link">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 28px;">
+        <div class="badge">Interactive Web Tool &middot; No Login Required</div>
+        <h1>Pre-Publish Studio &amp; TikTok UX Validator</h1>
+        <p class="lead">
+          Preview a local MP4 video directly in your browser (files never leave your device), verify caption limits and hashtags, test TikTok Direct Post compliance controls, and export a ready-to-use JSON publishing configuration for the Vitaly Publisher desktop app.
+        </p>
+      </div>
+
+      <div class="studio-layout">
+        <div class="card">
+          <h2 style="font-size:20px; margin-bottom:18px;">1. Post Configuration</h2>
+
+          <div class="field">
+            <label for="presetSelect">Load Sample Educational Post (or fill your own)</label>
+            <select id="presetSelect">
+              <option value="">-- Choose a demo preset --</option>
+              <option value="ifs">IFS Psychology Clip: Internal Critic (42s)</option>
+              <option value="boundaries">Relationships Clip: Healthy Boundaries (38s)</option>
+              <option value="branded">Sponsored Educational Workshop Example (55s)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="videoFile">Local Video File (optional, stays 100% in browser)</label>
+            <input type="file" id="videoFile" accept="video/mp4,video/quicktime,video/webm" />
+            <div class="field-hint">
+              <span>Inspects duration, resolution, and playback locally via Object URL.</span>
+              <span id="videoMetaBadge">No local file loaded</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="captionInput">Video Caption &amp; Hashtags</label>
+            <textarea id="captionInput" maxlength="2200" placeholder="Write your TikTok caption and hashtags..."></textarea>
+            <div class="field-hint">
+              <span id="hashtagCount">Hashtags: 0</span>
+              <span id="charCount">0 / 2200 chars</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="privacySelect">Who can watch this video? (Required - no default pre-selected)</label>
+            <select id="privacySelect">
+              <option value="">-- Select privacy level --</option>
+              <option value="PUBLIC_TO_EVERYONE">Everyone (Public)</option>
+              <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual followers)</option>
+              <option value="SELF_ONLY">Only me (Private)</option>
+            </select>
+            <div id="privacyNotice" class="field-hint"><span>Creator must explicitly choose a privacy level before posting.</span></div>
+          </div>
+
+          <div class="field">
+            <label>Allow users to (unchecked by default)</label>
+            <label class="check-row"><input type="checkbox" id="allowComment" /> <span>Comment</span></label>
+            <label class="check-row"><input type="checkbox" id="allowDuet" /> <span>Duet</span></label>
+            <label class="check-row"><input type="checkbox" id="allowStitch" /> <span>Stitch</span></label>
+          </div>
+
+          <div class="field" style="padding-top:12px; border-top:1px solid var(--border);">
+            <label class="check-row" style="font-weight:600;">
+              <input type="checkbox" id="commercialToggle" />
+              <span>Disclose commercial content (indicate if this video promotes yourself, a brand, product, or service)</span>
+            </label>
+            <div id="commercialOptions" style="display:none; padding-left:26px; margin-top:10px;">
+              <label class="check-row">
+                <input type="checkbox" id="yourBrand" />
+                <span><strong>Your brand</strong> - You are promoting yourself or your own business. Video will be labeled as "Promotional content".</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="brandedContent" />
+                <span><strong>Branded content</strong> - You are promoting another brand or third party. Video will be labeled as "Paid partnership".</span>
+              </label>
+              <div id="commercialPrompt" class="alert alert-info" style="display:none;"></div>
+            </div>
+          </div>
+
+          <div class="field" style="padding-top:12px; border-top:1px solid var(--border);">
+            <label class="check-row">
+              <input type="checkbox" id="consentCheck" />
+              <span id="consentText">
+                By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.
+              </span>
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="validateBtn" class="btn btn-primary">Run Pre-Publish Check</button>
+            <button type="button" id="exportBtn" class="btn btn-secondary">Export Payload JSON</button>
+          </div>
+
+          <div id="validationResult"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="card">
+            <h2 style="font-size:20px; margin-bottom:14px;">2. Live Preview</h2>
+            <div class="video-preview-box" id="previewBox">
+              <img src="./app-icon-256.png" alt="Vitaly Publisher" width="56" height="56" class="brand-icon" style="margin-bottom:12px;" />
+              <div style="font-weight:600; margin-bottom:4px;">Video Preview Area</div>
+              <div class="muted" style="font-size:13px;">Select a local MP4 file on the left to inspect playback, duration, and resolution directly in your browser.</div>
+            </div>
+            <div class="pill-row" id="previewPills">
+              <span class="pill">Account: @vitaminkov</span>
+              <span class="pill" id="pillPrivacy">Privacy: Not selected</span>
+              <span class="pill" id="pillDisclosure">Disclosure: Standard</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:20px; margin-bottom:10px;">3. API Payload Preview</h2>
+            <p class="muted" style="font-size:13px; margin-top:0;">Live representation of the TikTok Content Posting API v2 JSON payload generated by Vitaly Publisher.</p>
+            <pre id="payloadPreview">{}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="./app-icon-256.png" alt="Vitaly Publisher icon" class="brand-icon" width="32" height="32" />
+          <span class="brand-name">Vitaly Publisher</span>
+        </div>
+        <p class="muted">
+          Local-first creator publishing studio and pre-publish compliance workspace built for original educational video publishing via official TikTok APIs.
+        </p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./features.html">Features &amp; UX Compliance</a></li>
+          <li><a href="./workspace.html">Interactive Studio Tool</a></li>
+          <li><a href="./docs.html">API Documentation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+          <li><a href="./terms.html">Terms of Service</a></li>
+          <li><a href="./contact.html">Contact &amp; Support</a></li>
+          <li><a href="https://www.tiktok.com/@vitaminkov" target="_blank" rel="noopener">Creator Profile (@vitaminkov)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Vitaly Publisher (Operated by Vitaly Kolesnikov). All rights reserved.</span>
+      <div class="footer-legal-links">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="./workspace.js"></script>
+</body>
+</html>
